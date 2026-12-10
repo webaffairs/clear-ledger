@@ -1,0 +1,102 @@
+/* Refinement layer: preserve ledger art direction, remove layout and motion conflicts. */
+html{scroll-behavior:auto;scroll-padding-top:100px}
+header,header.scrolled{height:88px;transform:none;gap:clamp(10px,1.5vw,24px)}
+header.down{transform:none}
+header nav{gap:clamp(0px,.4vw,6px);min-width:0}
+header nav a{padding-inline:clamp(8px,1vw,14px)}
+.head-cta{flex-shrink:0}.head-cta .btn{padding-inline:clamp(12px,1.8vw,28px)}
+header .logo{min-width:0}.logo span{white-space:nowrap}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.split>*,.section-head>*,.hero-copy,.catalog>*,.faq-list,.month-sticky,.journal-layout>*,.totals>*{min-width:0}
+.hero{grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:24px;clip-path:none}
+.hero h1{font-size:clamp(78px,9.2vw,140px)}
+.ledger-stage{width:100%;margin:0;min-width:0}
+.ledger-sheet{padding-inline:clamp(16px,2vw,34px)}
+.ledger-label,.ledger-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:8px;font-size:clamp(12px,1.15vw,18px)}
+.ledger-row{height:auto;min-height:39px}
+.ledger-row span,.ledger-row s{min-width:0;overflow-wrap:anywhere}
+.pile-sticky,.month-sticky{top:88px;min-height:calc(100svh - 88px)}
+.pile-sticky{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
+.month-strip{scroll-snap-type:none;scrollbar-width:none;scroll-behavior:auto;position:relative;overscroll-behavior-x:contain}
+.month-strip::-webkit-scrollbar{display:none}.calendar{scroll-snap-align:none;min-width:0}
+.month-sticky{overflow:clip}.month-controls{flex-shrink:0}
+.wordmark{container-type:inline-size;display:flex;justify-content:center;align-items:baseline;letter-spacing:-.07em;font-size:clamp(28px,10.9vw,150px);margin:45px auto 0;width:100%;line-height:1;white-space:nowrap;padding-block:8px 4px}
+@supports(font-size:1cqi){.wordmark span{font-size:12.8cqi}}
+.wordmark span{flex:0 0 auto}
+.drawer{width:100%;max-width:1000px}.catalog{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+.categories{min-width:0;max-width:100%}.categories button{max-width:100%}
+.faq-card{min-width:0;border:2px solid transparent;border-bottom-color:var(--navy);margin:0;transition:box-shadow .25s,transform .25s,margin .35s,border-color .25s}
+.faq-answer>div{min-height:0}.faq-q{grid-template-columns:90px minmax(0,1fr) 32px}.faq-q>span:nth-child(2){min-width:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* Interruption-safe base-state transitions, including reverse motion. */
+a,button{transition:background-color .23s,color .23s,border-color .23s,box-shadow .23s,transform .23s}
+.btn{transition:background-color .23s,color .23s,transform .23s,box-shadow .23s}.secondary{text-decoration:none;background:linear-gradient(var(--teal),var(--teal)) no-repeat 0 100% / 100% 3px;transition:background-color .23s,color .23s,background-size .23s}.secondary:hover{background:linear-gradient(var(--yellow),var(--yellow)) no-repeat 0 100% / 100% 100%;background-color:var(--yellow)}
+.translate-row strong{transition:color .25s,text-decoration-color .25s;text-decoration:line-through 5px transparent}.translate-row .num{transition:-webkit-text-stroke-color .25s}
+.scrap{transition:left .4s,top .4s,width .4s,height .4s,transform .4s,box-shadow .4s}.scrap:active{transition:none}.scrap.sorted{transition:left .4s,top .4s,width .4s,height .4s,transform .4s,box-shadow .4s}
+.pin{transition:transform .25s,background-color .25s,color .25s}.fix{transition:transform .25s,border-color .25s,color .25s,font-size .25s}.lost{transition:transform .25s}.tab-wrap a{transition:translate .25s,transform .25s,background-color .25s,color .25s}.ticket>div{min-width:0}.ticket-reveal{overflow-wrap:anywhere}
+/* Keep text in its own sticky reading stage; fill individual inline words rather than a paragraph-sized stripe. */
+.enhanced .manifesto{padding-block:clamp(45px,9vh,110px)}
+.enhanced .manifesto-track{position:relative;min-height:clamp(250px,48svh,540px)}
+.enhanced .manifesto p{position:sticky;top:clamp(105px,25vh,270px);padding-block:14px;margin:0;max-width:100%;color:#6b7785}
+.manifesto-word{background:linear-gradient(to right,var(--yellow),var(--yellow)) no-repeat 0 88% / var(--fill,0%) 37%;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:color .2s linear;overflow-wrap:anywhere}
+/* Local compositor cursor; native caret and touch behavior remain accessible. */
+.cursor{display:grid;place-content:center;visibility:hidden;opacity:0;left:0;top:0;width:0;height:0;border:0;background:none;transform:none;transition:opacity .15s;contain:layout style;pointer-events:none}
+.cursor.visible{visibility:visible;opacity:1}.cursor.mode,.cursor.tick,.cursor.drag{width:0;height:0;transform:none;background:none;border:0}
+.cursor-face{position:absolute;left:0;top:0;display:grid;place-items:center;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--teal);background:radial-gradient(var(--navy) 2px,transparent 3px),#f4efe380;box-shadow:0 0 0 1px #f4efe3;transition:width .18s,height .18s,border-radius .18s,background-color .18s,transform .18s,color .18s,opacity .18s;white-space:nowrap}
+.cursor.mode .cursor-face{width:56px;height:24px;border:0;border-radius:3px;background:var(--yellow);font:11px var(--mono);color:var(--ink);transform:translate(-50%,-50%) rotate(-4deg)}
+.cursor.drag .cursor-face{width:44px;height:44px;border-radius:50%}.cursor.tick .cursor-face{width:36px;height:36px;border:0;background:var(--cream);color:var(--deep);font:900 32px/1 var(--hand)}.cursor.pressed .cursor-face{scale:.82;transition:scale .14s,transform .18s}
+@media(hover:hover) and (pointer:fine){html.custom-pointer,html.custom-pointer *{cursor:none!important}html.custom-pointer :is(input,textarea,[contenteditable]){cursor:text!important}html.custom-pointer select{cursor:default!important}}
+.tape.offscreen .tape-track{animation-play-state:paused}
+/* Keep the grain aesthetic, but avoid repeated SVG turbulence rasterization while scrolling. */
+body:before{background-image:url('../assets/grain.png');background-repeat:repeat}
+@media(min-width:1024px) and (min-height:440px) and (hover:hover) and (pointer:fine){html.enhanced .month-strip{overflow-x:hidden;overflow-y:hidden}.month-sticky{padding-block:28px}.month-sticky .section-head{margin-bottom:18px}.calendar{min-height:430px;padding:25px}.calendar img{max-height:190px}}
+@media(max-width:1023px),(max-height:439px),(hover:none),(pointer:coarse){.month{height:auto}.month-sticky{position:static;min-height:0}.month-strip{overflow-x:auto}.month-sticky{overflow:visible}}
+@media(max-width:1199px){.hero{gap:0}.hero h1{font-size:clamp(64px,10vw,104px)}.ledger-stage{width:min(80%,650px);margin:45px 3% 0 0}.pile-sticky{grid-template-columns:minmax(0,1fr)}.catalog{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){html{scroll-padding-top:76px}header,header.scrolled{height:64px;padding-inline:clamp(12px,4vw,20px)}.logo{font-size:clamp(19px,5.5vw,22px)}.logo svg{width:32px}.logo small{letter-spacing:.1em}.menu-open{padding:8px 10px;white-space:nowrap}.hero h1{font-size:clamp(38px,12.5vw,58px)}.ledger-stage{width:100%;margin:36px 0 0;transform:rotate(3deg)}.ledger-stage.animate-in{animation-name:ledger-arrive-mobile}@keyframes ledger-arrive-mobile{from{opacity:0;transform:translateX(18px) rotate(3deg)}to{opacity:1;transform:rotate(3deg)}}.ledger-sheet{padding:24px 14px 40px}.ledger-label,.ledger-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 18px;font-size:12px;gap:4px}.ledger-row{min-height:29px;padding:5px}.pile-sticky{top:64px;min-height:calc(100svh - 64px)}.scrap.sorted{height:12%;top:calc(var(--ty)*1.8)!important}.scraps{max-width:100%}.calendar{flex-basis:min(84vw,420px);padding:20px;min-height:430px}.end-tag{flex-basis:min(250px,78vw)}.wordmark{margin-top:20px}.drawer{width:100%;padding:10px 10px 0}.drawer-front{margin-inline:-10px}.drawer-cards a{font-size:clamp(8px,2.6vw,11px);padding:4px 2px}.faq-q{grid-template-columns:42px minmax(0,1fr) 22px}.faq-list,.catalog{width:100%;min-width:0}.catalog.wrap{width:calc(100% - 40px)}.enhanced .manifesto p{top:clamp(90px,27vh,200px);padding:10px 0}.enhanced .manifesto-track{min-height:clamp(220px,43svh,380px)}.ticket{grid-template-columns:minmax(0,1fr) 42px}.report-controls button{flex:1;padding:8px}.mobile-cta{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(max-height:720px){.pile-sticky{min-height:0}.scraps{height:clamp(200px,40vh,400px)}}
+@media(prefers-reduced-motion:reduce){header,header.scrolled{transform:none}.enhanced .manifesto-track{min-height:0}.enhanced .manifesto p{position:static;margin-bottom:32px;color:var(--navy)}.manifesto-word{color:var(--navy)!important;background-size:100% 37%}.month-sticky{position:static;min-height:0}.month-strip{flex-direction:column;overflow:visible}.calendar,.end-tag{flex:auto;width:100%;min-height:0}.pile-sticky{position:static;min-height:0}.cursor{display:none!important}}
+/* Preserve the original collapsing sticky header, without hiding it on scroll. */
+@media(min-width:768px){header.scrolled{height:68px}.pile-sticky,.month-sticky{top:68px;min-height:calc(100svh - 68px)}}
+@media(max-width:1023px),(max-height:439px),(hover:none),(pointer:coarse){.month-sticky{min-height:0}}
+@media(max-height:720px){.pile-sticky{min-height:0}}
+/* Keep the entrance motion within the available viewport instead of introducing transient overflow. */
+@keyframes ledger-arrive{from{opacity:0;transform:translate(-18px,18px) rotate(6deg)}to{opacity:1;transform:rotate(6deg)}}
+@keyframes ledger-arrive-mobile{from{opacity:0;transform:translate(-5px,18px) rotate(3deg)}to{opacity:1;transform:rotate(3deg)}}
+.scrap.dragging{transition:none!important;z-index:10}
+.intro.exit{pointer-events:none}.cursor{z-index:160}.intro:not([hidden]):not(.exit)~.cursor{visibility:hidden}
+@media(max-width:767px){.ledger-stage{width:calc(100% - 8px);margin-right:4px}.pile-sticky{top:64px}.scrap{touch-action:pan-y}.scrap:nth-child(n+15){display:none}}
+@media(prefers-reduced-motion:reduce){.pile-sticky,.month-sticky{min-height:0;position:static}.month-strip{flex-direction:column;overflow:visible}.month{height:auto}.calendar,.end-tag{flex:auto;width:100%}.enhanced .manifesto p{position:static}.scrap{transition:none!important}}
+@media(max-width:767px){.lost{width:calc(100% - 32px);margin-inline:auto;max-width:560px}}
+/* A usable narrow-screen navigation fallback when enhancement scripts are unavailable. */
+@media(max-width:1199px){html:not(.enhanced) header{height:auto;min-height:88px;flex-wrap:wrap;padding-block:10px}html:not(.enhanced) header nav{display:flex;order:3;width:100%;overflow-x:auto;margin-left:0;gap:2px}html:not(.enhanced) header nav a{flex-shrink:0}html:not(.enhanced) .head-cta{margin-left:auto}}
+@media(max-width:767px){html:not(.enhanced) header{min-height:64px}html:not(.enhanced) header nav a{padding:7px 8px;font-size:12px}html:not(.enhanced) .mobile-cta{position:static}}
+html:not(.lenis){scroll-behavior:smooth}
+@media(max-width:767px){.report-notes{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}.report-notes button{grid-area:1/1;transition:opacity .28s,visibility .28s,transform .25s,background-color .25s}.report-notes button:not(.active){display:block;opacity:0;visibility:hidden;pointer-events:none}.report-notes button.active{opacity:1;visibility:visible}}
+@media(prefers-reduced-motion:reduce){html:not(.lenis){scroll-behavior:auto}.report-notes{display:block}.report-notes button:not(.active){opacity:1;visibility:visible;pointer-events:auto}}
+/* Follow-up: native scroll rail uses existing brand colors. */
+html{scrollbar-color:var(--deep) var(--cream);scrollbar-width:thin}
+@media(min-width:1024px) and (min-height:440px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html.enhanced .month{height:max(270svh,calc(100svh + var(--month-travel,0px)))}
+ html.enhanced .month-sticky{position:sticky;top:68px;min-height:calc(100svh - 68px);overflow:clip}
+ html.enhanced .month-strip{overflow:hidden;scrollbar-width:none}
+}
+@media(min-width:1024px) and (min-height:440px) and (max-height:759px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .month-sticky{padding-block:clamp(10px,2.6svh,22px)}
+ .month-sticky .section-head{margin-bottom:clamp(6px,1.6svh,16px)}
+ .month-sticky h2{font-size:clamp(30px,6.4svh,54px);margin-bottom:0;line-height:1.08}
+ .month-strip{padding-block:12px 24px;gap:28px}
+ .calendar{min-height:0;padding:clamp(14px,2.8svh,25px);flex-basis:min(520px,43vw)}
+ .calendar h3{font-size:clamp(23px,4.7svh,37px);margin-bottom:10px;line-height:1.08}
+ .calendar p{font-size:clamp(14px,2.55svh,18px);line-height:1.4;margin-bottom:12px}
+ .calendar img{max-height:clamp(88px,29svh,190px);width:auto;max-width:85%}
+}
+/* Full headings and sorted receipt text must fit shorter desktop viewports. */
+@media(min-width:1024px) and (max-height:759px){
+ .pile-sticky{grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:24px;padding-block:clamp(12px,3svh,24px);align-items:center;min-height:calc(100svh - 68px)}
+ .pile h2{font-size:clamp(24px,min(4.3vw,7.2svh),58px);line-height:1.06;margin-bottom:18px}
+ .pile-after p{margin-bottom:16px}
+ .scraps{width:auto;margin:0 20px 0 0;height:clamp(290px,63svh,490px)}
+ .scrap.sorted{font-size:clamp(12px,2.3svh,18px);line-height:1.1;padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}
+ .scrap.sorted b{float:none}
+}
+@media(max-width:1023px){.scrap.sorted{line-height:1.1;padding:0 5px;white-space:nowrap;font-size:clamp(11px,1.5vw,14px)}}
+@media(prefers-reduced-motion:reduce){html.enhanced .month{height:auto}.pile-sticky,.month-sticky{position:static;min-height:0}}
