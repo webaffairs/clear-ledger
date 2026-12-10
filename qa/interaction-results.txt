@@ -1,0 +1,18 @@
+PASS Lenis real wheel and sticky navigation
+PASS cursor default, contextual hover, press, native input
+PASS parallax follows pointer and returns to rest
+PASS ledger row selection and translator switches
+PASS pile scroll sorting in both directions
+PASS desktop month controls advance, reverse, no snap and no scrollbar
+PASS report note pins and ticket tear
+PASS mini form invalid and valid email prefill without sending
+PASS contact validation, truthful unavailable status
+PASS About sticky highlight: progress, wrapping, reverse, off-by-one control
+PASS mobile menu open/close and native keyboard Escape
+PASS mobile month controls and overflow
+PASS service selector and deep links
+PASS FAQ filter, accordion, keyboard and direct hash
+PASS cross-page curtain and active nav
+PASS reduced motion and touch preserve native scroll
+PASS all local runtime requests and exceptions
+TOTAL 17 pass 0 fail
